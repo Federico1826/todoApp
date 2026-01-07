@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!-- ✅ Importa HEAD -->
+
+<head th:replace="fragments/layout :: common-head('Crea Task')"></head>
+
+
+<body class="bg-light">
+<div th:replace="fragments/layout :: navbar('Crea Task')"></div>
+<div th:replace="fragments/layout :: breadcrumb('Crea Task')"></div>
+
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4"> ➕ Crea Nuovo Task </h1>
+
+    <form th:action="@{/tasks/new}" th:object="${newTask}" method="post" class="card p-4 shadow-sm">
+
+        <div class="mb-3">
+            <label class="form-label"> Titolo </label>
+            <input type="text" th:field="*{title}" class="form-control" required placeholder="Inserisci il Titolo">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label"> Descrizione </label>
+            <textarea th:field="*{description}" class="form-control" rows="3" required
+                      placeholder="Inserici la Descrizione del Task"></textarea>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-success w-50"> ✅ Salva Task </button>
+        </div>
+
+    </form>
+
+    <div class="text-center mt-3">
+        <a href="/tasks" class="btn btn-secondary">⬅️ Torna alla lista </a>
+    </div>
+
+</div>
+
+<div th:replace="fragments/layout :: footer"></div>
+</body>
+
+</html>

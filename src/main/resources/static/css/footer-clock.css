@@ -1,0 +1,108 @@
+/* ===========================================
+   🎨 STILE PER FOOTER + OROLOGIO DINAMICO
+   =========================================== */
+
+/* Footer principale */
+footer {
+  background-color: #212529; /* colore di base (dark) */
+  color: #f8f9fa;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Contenitore orologio e data */
+#clock-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Orologio digitale */
+#digital-clock {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ffc107; /* giallo dorato */
+  animation: blink 1s step-start infinite;
+}
+
+/* Data */
+#current-date {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #b5b5b5;
+}
+
+/* Animazione respiro */
+@keyframes blink {
+  50% {
+    opacity: 0.85;
+  }
+}
+
+/* ===========================================
+   🌞 LIGHT MODE (quando il sistema è chiaro)
+   =========================================== */
+@media (prefers-color-scheme: light) {
+  footer {
+    background-color: #f8f9fa;
+    color: #212529;
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  #digital-clock {
+    color: #0d6efd; /* blu */
+  }
+
+  #current-date {
+    color: #6c757d; /* grigio bootstrap */
+  }
+}
+
+/* ===========================================
+   🌙 DARK MODE (quando il sistema è scuro)
+   =========================================== */
+@media (prefers-color-scheme: dark) { /*Rileva automaticamente se l’utente usa il tema chiaro o scuro*/
+  footer {
+    background-color: #121212;
+    color: #f1f1f1;
+  }
+
+  #digital-clock {
+    color: #ffc107; /* giallo dorato */
+  }
+
+  #current-date {
+    color: #aaa;
+  }
+}
+
+/* ===========================================
+   💡 Hover & Transizioni morbide
+   =========================================== */
+#clock-container:hover #digital-clock {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+/* ================================
+   🎨 DARK / LIGHT THEME SUPPORT
+   ================================ */
+
+/* Tema chiaro (default) */
+:root {
+  --bg-color: #f8f9fa;
+  --text-color: #212529;
+  --card-bg: #ffffff;
+  --navbar-bg: #0d6efd;
+  --table-bg: #ffffff;
+}
+
+/* Tema scuro */
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #f1f1f1;
+  --card-bg: #1e1e1e;
+  --navbar-bg: #212529;
+  --table-bg: #1a1a1a;
+}

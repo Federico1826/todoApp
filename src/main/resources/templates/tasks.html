@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<!-- ✅ Importa HEAD -->
+
+<head th:replace="fragments/layout :: common-head('Lista Task')"></head>
+
+<body class="bg-light">
+
+<!-- ✅ Navbar e breadcrumb -->
+<div th:replace="fragments/layout :: navbar('Lista Task')"></div>
+<div th:replace="fragments/layout :: breadcrumb('Lista Task')"></div>
+
+<div class="container mt-5">
+
+    <!-- 🔔 MESSAGGIO DI SUCCESSO -->
+    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show text-center" role="alert">
+        <span th:text="${successMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Chiudi"></button>
+    </div>
+
+    <h1 class="text-center mb-4">
+        <marquee>📝 To-Do List</marquee>
+    </h1>
+
+    <!-- 🔹 BOTTONE PER CREARE UN NUOVO TASK -->
+    <div class="text-end mb-3">
+        <a th:href="@{/tasks/new}" class="btn btn-primary">➕ Crea Nuovo Task</a>
+    </div>
+
+    <!-- 📋 TABELLA CON I TASK -->
+    <table class="table table-striped table-bordered align-middle shadow-sm">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Titolo</th>
+            <th>Descrizione</th>
+            <th>Completato</th>
+            <th>Azioni</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="task : ${tasks}">
+            <td th:text="${task.id}">1</td>
+            <td th:text="${task.title}"></td>
+            <td th:text="${task.description}"></td>
+            <td>
+                <span th:text="${task.completed} ? '✅' : '❌'"></span>
+            </td>
+            <td>
+                <!-- Bottone per completamento -->
+                <a th:href="@{'/tasks/toggle/' + ${task.id}}"
+                   th:text="${task.completed ? 'Segna come non completato' : 'Segna come completato'}"
+                   class="btn btn-sm" th:classappend="${task.completed ? 'btn-warning' : 'btn-success'}">
+                </a>
+
+                <!-- Bottone elimina -->
+                <form th:action="@{/tasks/delete/{id}(id=${task.id})}" method="post" style="display:inline;"
+                      onsubmit="return confirm('⚠️ Vuoi davvero eliminare questo task?')">
+                    <button type="submit" class="btn btn-danger btn-sm">🗑️ Elimina</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ✅ FOOTER -->
+<div th:replace="fragments/layout :: footer"></div>
+<div th:replace="fragments/layout :: scripts"></div>
+
+</body>
+
+</html>

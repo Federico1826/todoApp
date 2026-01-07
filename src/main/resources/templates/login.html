@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <title>
+       Login - TO DO LIST
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body class="bg-light d-flex align-items-center" style="height: 100vh;">
+<div class="container text-center">
+    <div class="card mx-auto shadow-lg" style="max-width: 400;">
+        <div class="card-body">
+            <h3 class="mb-4"> <marquee>🔐 Accedi</marquee></h3>
+
+            <form th:action="@{/perform_login}" method="post">
+                <div class="mb-3">
+                    <input type="text" name="username" class="form-control" placeholder="Nome utente" required>
+                </div>
+
+                <div class="mb-3">
+                    <input type="password" name="password" class="form-control" placeholder="Password" required>
+                </div>
+                <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-primary">Accedi</button>
+                </div>
+                <div th:if="${param.error}" class="alert alert-danger" role="alert">
+                    ⚠️ Credenziali non valide.
+                </div>
+                <div th:if="${param.logout}" class="alert alert-success" role="alert">
+                    ✅ Logout effettuato con successo.
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>
